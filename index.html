@@ -44,9 +44,9 @@
     </button>
   </div>
 
-  <!-- TOP BRAND HEADER -->
-  <header class="app-header no-print">
-    <div class="header-left">
+  <div class="sticky-top-wrapper no-print" style="position: sticky; top: 0; z-index: 100; background: var(--paper-bg); box-shadow: 0 4px 16px rgba(0,0,0,0.1); border-bottom: 1px solid var(--card-border);">
+    <header class="app-header">
+      <div class="header-left">
       <img src="logo.png" alt="LINUX SOC HANDBOOK" class="brand-header-logo" />
       <div>
         <h1>LINUX SOC HANDBOOK <span class="brand-tagline">— BLUE TEAM READY</span></h1>
@@ -149,6 +149,7 @@
       </div>
     </div>
   </div>
+  </div> <!-- Close sticky-top-wrapper -->
 
   <!-- MOBILE SIDEBAR OVERLAY (tap to close) -->
   <div id="sidebar-overlay" class="sidebar-overlay no-print"></div>
