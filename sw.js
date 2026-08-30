@@ -1,15 +1,22 @@
-const CACHE_NAME = 'samrudh-soc-v13';
+const CACHE_NAME = 'samrudh-soc-offline-v14';
 const ASSETS = [
   './',
   './index.html',
   './styles.css',
-  './app.js',
   './data.js',
   './interview_data.js',
   './incident_labs_data.js',
   './visuals.js',
+  './advanced_domains_data.js',
+  './cheatsheet_data.js',
+  './features.js',
+  './soc-labs.js',
+  './app.js',
   './logo.png',
   './favicon.svg',
+  './icon-192.png',
+  './icon-512.png',
+  './splash_cyber_bg.png',
   './manifest.json',
   './assets/splash_intro.mp4',
   './assets/splash_intro_mobile.mp4'

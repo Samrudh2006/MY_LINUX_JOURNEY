@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="description" content="LINUX SOC HANDBOOK — 365-Page Interactive Linux & SOC Analyst Learning Platform in Telugu-English.">
+  <meta name="theme-color" content="#1565c0">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <title>LINUX SOC HANDBOOK - 365-Page Master Platform</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Cpolygon points='256,16 460,110 460,402 256,496 52,402 52,110' fill='%23090d16' stroke='%2338bdf8' stroke-width='18'/%3E%3Cpath d='M256 70 L390 120 V250 C390 350 320 430 256 455 C192 430 122 350 122 250 V120 Z' fill='%230b1324' stroke='%231565c0' stroke-width='14'/%3E%3Cpath d='M175 190 L245 256 L175 322' fill='none' stroke='%234ade80' stroke-width='32' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cline x1='265' y1='322' x2='335' y2='322' stroke='%234ade80' stroke-width='32' stroke-linecap='round'/%3E%3Ccircle cx='256' cy='115' r='14' fill='%23fef08a'/%3E%3C/svg%3E">
+  <link rel="shortcut icon" href="favicon.svg?v=3">
+  <link rel="apple-touch-icon" href="favicon.svg">
+  <link rel="manifest" href="manifest.json">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Architects+Daughter&family=Fira+Code:wght@400;600&family=Kalam:wght@400;700&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="theme-ruled-paper">
+
+  <!-- CINEMATIC LINUX PENGUIN INTRO SPLASH OVERLAY -->
+  <div id="splash-screen" class="splash-screen-overlay">
+    <!-- Desktop Widescreen Cinematic Video -->
+    <video id="splash-video-desktop" 
+           class="splash-video splash-video-desktop" 
+           src="assets/splash_intro.mp4" 
+           autoplay 
+           playsinline 
+           preload="auto" 
+           aria-hidden="true"></video>
+    <!-- Mobile Vertical Cinematic Video -->
+    <video id="splash-video-mobile" 
+           class="splash-video splash-video-mobile" 
+           src="assets/splash_intro_mobile.mp4" 
+           autoplay 
+           playsinline 
+           preload="auto" 
+           aria-hidden="true"></video>
+    <!-- Cyber Audio Unmute Indicator -->
+    <button id="splash-audio-btn" class="splash-audio-badge" aria-label="Toggle Intro Sound">
+      <span id="splash-audio-icon">🔇</span> <span id="splash-audio-label">Tap for Sound</span>
+    </button>
+  </div>
+
+  <div class="sticky-top-wrapper no-print" style="position: sticky; top: 0; z-index: 100; background: var(--paper-bg); box-shadow: 0 4px 16px rgba(0,0,0,0.1); border-bottom: 1px solid var(--card-border);">
+    <header class="app-header">
+      <div class="header-left">
+      <img src="logo.png" alt="LINUX SOC HANDBOOK" class="brand-header-logo" />
+      <div>
+        <h1>LINUX SOC HANDBOOK <span class="brand-tagline">— BLUE TEAM READY</span></h1>
+        <p class="header-subtitle">365-Page Linux &amp; SOC Master Learning Platform (Telugu-English)</p>
+      </div>
+    </div>
+    <div class="header-profiles">
+      <a href="https://github.com/Samrudh2006" target="_blank" rel="noopener noreferrer" class="profile-pill btn-github" title="GitHub: @Samrudh2006">
+        <svg class="profile-icon" viewBox="0 0 24 24" fill="currentColor" width="16" height="16">
+          <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/>
+        </svg>
+        <span class="profile-label">GitHub</span>
+      </a>
+      <a href="https://www.linkedin.com/in/satyasamrudh" target="_blank" rel="noopener noreferrer" class="profile-pill btn-linkedin" title="LinkedIn: Satya Samrudh">
+        <svg class="profile-icon" viewBox="0 0 24 24" fill="currentColor" width="16" height="16">
+          <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.46 10.9v8.37H9.25V10.9H6.46M7.86 6.74a1.62 1.62 0 1 0 0 3.24 1.62 1.62 0 0 0 0-3.24z"/>
+        </svg>
+        <span class="profile-label">LinkedIn</span>
+      </a>
+      <a href="mailto:samrudhdwivedula12@gmail.com" class="profile-pill btn-email" title="Mail: samrudhdwivedula12@gmail.com">
+        <svg class="profile-icon" viewBox="0 0 24 24" fill="currentColor" width="16" height="16">
+          <path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/>
+        </svg>
+        <span class="profile-label">Mail</span>
+      </a>
+    </div>
+    <div class="header-right">
+      <button id="btn-pwa-install" class="btn-action btn-pwa" style="display:none;" title="Install App to Desktop / Mobile">
+        <span class="icon">📲</span><span> Install App</span>
+      </button>
+      <button id="btn-theme-toggle" class="btn-action" title="Toggle Theme">
+        <span class="icon">🎨</span><span> Switch Theme</span>
+      </button>
+      <button id="btn-terminal-open" class="btn-action btn-cyber" title="Open Terminal Simulator">
+        <span class="icon">💻</span><span> Live Terminal</span>
+      </button>
+      <button id="btn-print-pdf" class="btn-action btn-pdf" title="Export Full PDF">
+        <span class="icon">📄</span><span> Export PDF</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- NAVIGATION MODE TABS BAR (4 MASTER HUBS) -->
+  <div class="mode-tabs-bar no-print">
+    <!-- MASTER HUBS ROW -->
+    <div class="master-hubs-container">
+      <button id="hub-handbooks" class="master-hub-tab active">
+        <span class="hub-icon">📖</span>
+        <span class="hub-title">Handbooks &amp; Theory</span>
+        <span class="hub-badge">365 + 456 Pages</span>
+      </button>
+
+      <button id="hub-labs" class="master-hub-tab">
+        <span class="hub-icon">🛡️</span>
+        <span class="hub-title">SOC &amp; Threat Labs</span>
+        <span class="hub-badge">Parser • IR • Audit</span>
+      </button>
+
+      <button id="hub-intel" class="master-hub-tab">
+        <span class="hub-icon">⚡</span>
+        <span class="hub-title">Threat Intel &amp; Matrix</span>
+        <span class="hub-badge">MITRE • Cheatsheet</span>
+      </button>
+
+      <button id="hub-career" class="master-hub-tab">
+        <span class="hub-icon">🎯</span>
+        <span class="hub-title">Exam &amp; Career Prep</span>
+        <span class="hub-badge">200+ Q&amp;A • Reviews</span>
+      </button>
+    </div>
+
+    <!-- SUB-HUB CONTEXTUAL NAV BAR -->
+    <div id="sub-hub-bar" class="sub-hub-bar">
+      <!-- Hub 1: Handbooks -->
+      <div id="sub-group-handbooks" class="sub-hub-group">
+        <button id="tab-notebook" class="sub-hub-pill mode-tab active" style="background:rgba(56,189,248,0.12); color:#0284c7; border-color:#38bdf8;">📖 365-Page Linux Handbook</button>
+        <button id="tab-advanced" class="sub-hub-pill mode-tab" style="background:rgba(59,130,246,0.12); color:#2563eb; border-color:#3b82f6;">🛡️ 456-Page Advanced SOC</button>
+        <button id="tab-cover" class="sub-hub-pill mode-tab" style="background:rgba(234,179,8,0.12); color:#d97706; border-color:#eab308;">🏆 Brand Cover</button>
+      </div>
+      <!-- Hub 2: Labs -->
+      <div id="sub-group-labs" class="sub-hub-group" style="display:none;">
+        <button id="tab-logparser" class="sub-hub-pill mode-tab" style="background:rgba(6,182,212,0.12); color:#0891b2; border-color:#06b6d4;">🔍 Log Parser Lab</button>
+        <button id="tab-labs" class="sub-hub-pill mode-tab" style="background:rgba(239,68,68,0.12); color:#dc2626; border-color:#ef4444;">🚨 Incident Labs</button>
+        <button id="tab-hardening" class="sub-hub-pill mode-tab" style="background:rgba(16,185,129,0.12); color:#059669; border-color:#10b981;">🛡️ Hardening Audit</button>
+        <button id="tab-phishing" class="sub-hub-pill mode-tab" style="background:rgba(234,179,8,0.12); color:#d97706; border-color:#f59e0b;">📧 Phishing Inspector</button>
+        <button id="tab-adlogs" class="sub-hub-pill mode-tab" style="background:rgba(139,92,246,0.12); color:#8b5cf6; border-color:#8b5cf6;">🔑 AD Log Lab</button>
+        <button id="tab-soar" class="sub-hub-pill mode-tab" style="background:rgba(34,197,94,0.12); color:#16a34a; border-color:#22c55e;">⚡ SOAR Playbooks</button>
+        <button id="tab-cloudlogs" class="sub-hub-pill mode-tab" style="background:rgba(2,132,199,0.12); color:#0284c7; border-color:#0284c7;">☁️ Cloud Telemetry</button>
+      </div>
+      <!-- Hub 3: Intel -->
+      <div id="sub-group-intel" class="sub-hub-group" style="display:none;">
+        <button id="tab-cheatsheet" class="sub-hub-pill mode-tab" style="background:rgba(249,115,22,0.12); color:#ea580c; border-color:#f97316;">📄 Quick Cheat Sheet</button>
+        <button id="tab-mitre" class="sub-hub-pill mode-tab" style="background:rgba(168,85,247,0.12); color:#9333ea; border-color:#a855f7;">📊 MITRE ATT&amp;CK Matrix</button>
+        <button id="tab-ioclookup" class="sub-hub-pill mode-tab" style="background:rgba(236,72,153,0.12); color:#db2777; border-color:#ec4899;">🌐 Threat Intel IOC Lookup</button>
+      </div>
+      <!-- Hub 4: Career -->
+      <div id="sub-group-career" class="sub-hub-group" style="display:none;">
+        <button id="tab-interview" class="sub-hub-pill mode-tab" style="background:rgba(244,63,94,0.12); color:#e11d48; border-color:#f43f5e;">🎯 200+ Interview Q&amp;A</button>
+        <button id="tab-pricing" class="sub-hub-pill mode-tab tab-pricing-gold" style="background:rgba(245,158,11,0.15); color:#d97706; border-color:#f59e0b;">⭐ Pricing &amp; Reviews</button>
+      </div>
+    </div>
+  </div>
+  </div> <!-- Close sticky-top-wrapper -->
+
+  <!-- MOBILE SIDEBAR OVERLAY (tap to close) -->
+  <div id="sidebar-overlay" class="sidebar-overlay no-print"></div>
+
+  <div class="main-container">
+
+    <!-- SIDEBAR NAVIGATION -->
+    <aside class="sidebar no-print" id="main-sidebar">
+      <div class="sidebar-header-mobile">
+        <div class="sidebar-header-title">
+          <span class="header-icon">📑</span>
+          <span id="sidebar-mobile-title">Topics &amp; Navigation</span>
+        </div>
+        <button id="btn-sidebar-close" class="sidebar-close-btn" aria-label="Close Menu">✕</button>
+      </div>
+      <div class="sidebar-search">
+        <input type="text" id="search-input" placeholder="🔎 Search pages, commands..." />
+      </div>
+      <div class="sidebar-filters">
+        <button class="filter-btn active" data-filter="all">All Items</button>
+        <button class="filter-btn" data-filter="bookmarked">⭐ Saved</button>
+      </div>
+      <nav class="module-nav" id="module-nav"></nav>
+    </aside>
+
+    <!-- MAIN NOTEBOOK WORKSPACE -->
+    <main class="notebook-workspace">
+
+      <!-- TOOLBAR CONTROLS -->
+      <div class="notebook-controls no-print" id="toolbar-controls">
+        <div class="toolbar-left-group">
+          <button id="btn-toggle-sidebar" class="btn-action" title="Collapse / Expand Sidebar">
+            <span class="icon">☰</span> <span id="sidebar-toggle-text">Hide Sidebar</span>
+          </button>
+        </div>
+        <div class="page-switcher">
+          <button id="btn-prev-page" class="nav-arrow">◀ Prev</button>
+          <div class="page-indicator">
+            <span id="page-type-label">Page</span>
+            <input type="number" id="page-number-input" min="1" max="365" value="1">
+            / <span id="total-count-label">365</span>
+          </div>
+          <button id="btn-next-page" class="nav-arrow">Next ▶</button>
+        </div>
+        <div class="quick-tags">
+          <button id="btn-listen-speech" class="btn-action btn-voice" title="Listen to Page Explanation (Voice Notes)">
+            <span class="icon">🔊</span> <span id="voice-btn-text">Listen Voice</span>
+          </button>
+          <button id="btn-play-slideshow" class="btn-action btn-play" title="Auto Play Book Mode">
+            <span class="icon">▶</span> <span id="play-btn-text">Auto Play (5s)</span>
+          </button>
+          <button id="btn-bookmark" class="btn-star" title="Bookmark Item">⭐ Save Item</button>
+        </div>
+      </div>
+      <!-- READING PROGRESS CARD -->
+      <div id="reading-progress-container" class="reading-progress-card no-print">
+        <div class="progress-card-header">
+          <span class="progress-card-title">Reading Progress</span>
+          <span id="progress-percentage-label" class="progress-card-pct">0%</span>
+        </div>
+        <div class="progress-track-bg">
+          <div id="reading-progress-bar" class="progress-fill-bar"></div>
+        </div>
+      </div>
+
+      <!-- MAIN CONTENT VIEW -->
+      <div id="notebook-paper-view" class="notebook-page-container"></div>
+
+      <!-- FULL PDF PRINT CONTAINER -->
+      <div id="full-pdf-container" class="full-pdf-container print-only-container"></div>
+
+    </main>
+  </div>
+
+  <!-- MOBILE BOTTOM NAV BAR (visible only on mobile) -->
+  <nav class="mobile-bottom-nav no-print" id="mobile-bottom-nav">
+    <button class="mobile-nav-btn" id="mob-menu-btn">
+      <span class="nav-icon">☰</span><span>Menu</span>
+    </button>
+    <button class="mobile-nav-btn" id="mob-prev-btn">
+      <span class="nav-icon">◀</span><span>Prev</span>
+    </button>
+    <button class="mobile-nav-btn" id="mob-next-btn">
+      <span class="nav-icon">▶</span><span>Next</span>
+    </button>
+    <button class="mobile-nav-btn" id="mob-play-btn">
+      <span class="nav-icon">⏯️</span><span>Play</span>
+    </button>
+    <button class="mobile-nav-btn" id="mob-terminal-btn">
+      <span class="nav-icon">💻</span><span>Terminal</span>
+    </button>
+  </nav>
+
+  <!-- TERMINAL MODAL -->
+  <div id="terminal-modal" class="terminal-modal no-print hidden">
+    <div class="terminal-window">
+      <div class="terminal-header">
+        <div class="term-dots">
+          <span class="dot red"></span>
+          <span class="dot yellow"></span>
+          <span class="dot green"></span>
+        </div>
+        <div class="term-title">LINUX SOC HANDBOOK Terminal (kali@soc-workstation:~)</div>
+        <div class="term-theme-control">
+          <label for="term-theme-select">🎨 Theme:</label>
+          <select id="term-theme-select" class="term-theme-dropdown">
+            <option value="light">Light</option>
+            <option value="cyber-dark">Dark Cyber</option>
+          </select>
+        </div>
+        <button id="btn-terminal-close" class="term-close">✕</button>
+      </div>
+      <div class="terminal-body" id="terminal-body">
+        <div class="term-welcome">
+          Welcome to LINUX SOC HANDBOOK Terminal Simulator!<br>
+          Try: <span class="cmd-tag">pwd</span>, <span class="cmd-tag">ls -la</span>,
+          <span class="cmd-tag">whoami</span>, <span class="cmd-tag">ps aux</span>,
+          <span class="cmd-tag">ss -tulpn</span>, <span class="cmd-tag">help</span>
+        </div>
+        <div id="terminal-output"></div>
+        <div class="terminal-input-line">
+          <span class="term-prompt">kali@soc-workstation:~$</span>
+          <input type="text" id="terminal-input" autocomplete="off" spellcheck="false" placeholder="Type command..." autofocus />
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PDF EXPORT LIBRARIES -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+
+  <!-- EXPORT PDF CHOICE SELECTION MODAL -->
+  <div id="pdf-export-choice-modal" class="no-print" style="display:none; position:fixed; inset:0; background:rgba(0,0,0,0.85); z-index:9999; justify-content:center; align-items:center; backdrop-filter:blur(4px);">
+    <div style="background:var(--paper-bg); border:2px solid var(--accent-blue); border-radius:18px; padding:2rem; max-width:560px; width:92%; box-shadow:0 12px 40px rgba(0,0,0,0.4); text-align:center; position:relative;">
+      <button onclick="closePdfExportModal()" style="position:absolute; top:1rem; right:1rem; background:transparent; border:none; font-size:1.4rem; cursor:pointer; color:var(--text-dark);">✕</button>
+      <div style="font-size:2.8rem; margin-bottom:0.4rem;">📄</div>
+      <h2 style="color:var(--accent-blue); font-size:1.5rem; margin-bottom:0.4rem;">Select Master Book to Export PDF</h2>
+      
+      <!-- Trust & License Notice Badge -->
+      <div style="background:rgba(34,197,94,0.1); border:1px solid #22c55e; padding:0.6rem 1rem; border-radius:10px; margin-bottom:1.2rem; font-size:0.85rem; color:var(--text-dark); text-align:left;">
+        <strong style="color:#16a34a;">🟢 100% Free Community Export:</strong> Full 365-Page Handbook &amp; 200+ Interview Q&amp;A Master Books are downloadable as direct printable PDFs for free!
+      </div>
+
+      <div style="display:flex; flex-direction:column; gap:0.9rem;">
+        <button onclick="exportChosenPDF('notebook')" class="quiz-option-btn" style="padding:1rem 1.2rem; border-color:var(--accent-blue); background:var(--bg-app); display:flex; align-items:center; gap:0.8rem; cursor:pointer; text-align:left;">
+          <span style="font-size:1.8rem;">📖</span>
+          <div style="flex:1;">
+            <div style="font-weight:700; font-size:1rem; color:var(--accent-blue); display:flex; justify-content:space-between; align-items:center;">
+              <span>📖 365-Page Linux SOC Master Handbook</span>
+              <span style="font-size:0.75rem; background:#22c55e; color:#fff; padding:0.15rem 0.55rem; border-radius:12px; font-weight:800;">FREE DIRECT PDF</span>
+            </div>
+            <div style="font-size:0.78rem; color:#64748b; margin-top:0.2rem;">Complete 365 daily pages with Linux commands, Telugu-English notes &amp; pro tips.</div>
+          </div>
+        </button>
+
+        <button onclick="exportChosenPDF('interview')" class="quiz-option-btn" style="padding:1rem 1.2rem; border-color:#8b5cf6; background:var(--bg-app); display:flex; align-items:center; gap:0.8rem; cursor:pointer; text-align:left;">
+          <span style="font-size:1.8rem;">🎯</span>
+          <div style="flex:1;">
+            <div style="font-weight:700; font-size:1rem; color:#8b5cf6; display:flex; justify-content:space-between; align-items:center;">
+              <span>🎯 200+ SOC Interview Q&amp;A Master Book</span>
+              <span style="font-size:0.75rem; background:#8b5cf6; color:#fff; padding:0.15rem 0.55rem; border-radius:12px; font-weight:800;">FREE DIRECT PDF</span>
+            </div>
+            <div style="font-size:0.78rem; color:#64748b; margin-top:0.2rem;">Complete 200 interview questions with ideal answers &amp; interview tips.</div>
+          </div>
+        </button>
+
+        <div style="border-top:1px dashed var(--card-border); margin-top:0.4rem; padding-top:0.8rem; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.5rem;">
+          <span style="font-size:0.8rem; color:#64748b;">Want offline bundle & shell scripts?</span>
+          <button onclick="closePdfExportModal(); switchMode('pricing');" style="background:linear-gradient(135deg,#f59e0b,#d97706); color:#fff; border:none; border-radius:8px; padding:0.45rem 0.9rem; font-weight:800; font-size:0.82rem; cursor:pointer; box-shadow:0 2px 8px rgba(245,158,11,0.3);">
+            ⭐ View Pricing &amp; Reviews
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PDF PROGRESS MODAL -->
+  <div id="pdf-progress-modal" style="display:none; position:fixed; inset:0; background:rgba(0,0,0,0.82); z-index:9999; justify-content:center; align-items:center; flex-direction:column; gap:1.2rem;">
+    <div style="background:#111827; border:2px solid #1565c0; border-radius:16px; padding:2.5rem 3rem; text-align:center; max-width:420px; width:90%;">
+      <div style="font-size:2.5rem; margin-bottom:0.5rem;">📄</div>
+      <h2 style="color:#38bdf8; font-family:'Outfit',sans-serif; font-size:1.3rem; margin-bottom:0.8rem;">Generating PDF...</h2>
+      <p id="pdf-progress-text" style="color:#94a3b8; font-size:0.9rem; margin-bottom:1.2rem;">Preparing pages...</p>
+      <div style="background:#1e293b; border-radius:999px; height:10px; overflow:hidden;">
+        <div id="pdf-progress-bar" style="height:100%; background:linear-gradient(90deg,#1565c0,#38bdf8); border-radius:999px; width:0%; transition:width 0.3s ease;"></div>
+      </div>
+      <p id="pdf-page-counter" style="color:#64748b; font-size:0.8rem; margin-top:0.6rem;">Page 0 / 0</p>
+    </div>
+  </div>
+
+  <!-- JS SCRIPTS -->
+  <script src="data.js"></script>
+  <script src="interview_data.js"></script>
+  <script src="incident_labs_data.js"></script>
+  <script src="visuals.js"></script>
+  <script src="advanced_domains_data.js"></script>
+  <script src="cheatsheet_data.js"></script>
+  <script src="features.js"></script>
+  <script src="soc-labs.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
