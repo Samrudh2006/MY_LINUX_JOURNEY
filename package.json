@@ -6,7 +6,10 @@
   "scripts": {
     "build": "echo 'No build step required'",
     "dev": "node server.js",
-    "start": "node server.js"
+    "start": "node server.js",
+    "bundle": "node build_offline_bundle.js && node update_android_icons.js && npx cap sync android",
+    "build:apk": "npm run bundle && cd android && .\\gradlew.bat assembleDebug && cd .. && powershell -Command \"Copy-Item 'android/app/build/outputs/apk/debug/app-debug.apk' 'Linux_SOC_Handbook.apk' -Force\"",
+    "build:offline": "node build_offline_bundle.js"
   },
   "keywords": [
     "linux",
@@ -16,5 +19,10 @@
     "blue-team"
   ],
   "author": "Samrudh",
-  "license": "MIT"
+  "license": "MIT",
+  "dependencies": {
+    "@capacitor/android": "^8.5.0",
+    "@capacitor/cli": "^8.5.0",
+    "@capacitor/core": "^8.5.0"
+  }
 }

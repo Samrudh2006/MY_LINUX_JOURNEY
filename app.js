@@ -183,6 +183,14 @@ function initSplashScreen() {
 function setupMobileNav() {
   const sidebar   = document.getElementById("main-sidebar");
   const overlay   = document.getElementById("sidebar-overlay");
+  const closeBtn  = document.getElementById("btn-sidebar-close");
+
+  // Sidebar close button inside drawer
+  if (closeBtn) {
+    closeBtn.addEventListener("click", () => {
+      closeMobileSidebar();
+    });
+  }
 
   // Sidebar overlay tap-to-close
   if (overlay) {
@@ -212,6 +220,13 @@ function setupMobileNav() {
   if (mobTerm) mobTerm.addEventListener("click", () => {
     document.getElementById("terminal-modal").classList.remove("hidden");
     document.getElementById("terminal-input").focus();
+  });
+
+  // Close drawer on Escape key
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && sidebar && sidebar.classList.contains("mobile-open")) {
+      closeMobileSidebar();
+    }
   });
 }
 
@@ -290,6 +305,9 @@ function initModeTabs() {
 function switchMode(mode) {
   stopSpeech();
   activeMode = mode;
+  if (window.innerWidth <= 768) {
+    closeMobileSidebar();
+  }
 
   // 1. Resolve Master Hub
   const targetHub = HUB_MODE_MAP[mode] || "handbooks";
@@ -549,7 +567,12 @@ function createSidebarItem(id, labelText, badgeText, isActive, onClick) {
   item.className = `page-item ${isActive ? 'active' : ''} ${isDone ? 'completed-item' : ''}`;
   item.setAttribute("data-item-id", id);
   item.innerHTML = `<span>${isDone ? '✓ ' : ''}${labelText}</span><span class="page-num">${badgeText}</span>`;
-  item.addEventListener("click", onClick);
+  item.addEventListener("click", (e) => {
+    if (onClick) onClick(e);
+    if (window.innerWidth <= 768) {
+      closeMobileSidebar();
+    }
+  });
   return item;
 }
 
