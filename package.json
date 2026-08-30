@@ -4,6 +4,8 @@
   "description": "365-Page Linux & SOC Master Learning Platform in Telugu-English",
   "main": "index.html",
   "scripts": {
+    "build": "echo 'No build step required'",
+    "dev": "node server.js",
     "start": "node server.js"
   },
   "keywords": [

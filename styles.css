@@ -31,8 +31,8 @@
   --protip-bg: #e8eaf6;
   --protip-border: #1565c0;
   --protip-text: #1565c0;
-  --sticky-top-offset: 115px;
-  --sidebar-height: calc(100dvh - 115px);
+  --sticky-top-offset: 145px;
+  --sidebar-height: calc(100dvh - 145px);
   --mobile-bottom-nav-space: 72px;
 }
 
@@ -88,16 +88,12 @@ body.drawer-open {
 
 /* --- APP BRAND HEADER --- */
 .app-header {
-  background: var(--paper-bg);
+  background: transparent;
   border-bottom: 2px solid var(--card-border);
   padding: 0.6rem 1.5rem;
   display: flex;
   justify-content: space-between;
   align-items: center;
-  position: sticky;
-  top: 0;
-  z-index: 100;
-  box-shadow: 0 4px 12px rgba(0,0,0,0.05);
 }
 
 .header-left {
@@ -312,13 +308,11 @@ body.theme-cyber .btn-email:hover {
 
 /* --- 4 MASTER HUBS & SUB-HUB NAVIGATION SYSTEM --- */
 .mode-tabs-bar {
-  background: var(--paper-bg);
-  border-bottom: 2px solid var(--card-border);
+  background: transparent;
   padding: 0.5rem 1.2rem;
   display: flex;
   flex-direction: column;
   gap: 0.5rem;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04);
 }
 
 .master-hubs-container {
@@ -818,8 +812,6 @@ body.theme-cyber .sub-hub-pill.active {
 
 /* --- MODE TABS BAR (BALANCED SEGMENTED CONTROL & CYBER BADGES) --- */
 .mode-tabs-bar {
-  background: var(--paper-bg);
-  border-bottom: 2px solid var(--card-border);
   display: flex;
   flex-direction: column;
   align-items: center;

@@ -1775,10 +1775,9 @@ function toggleSidebar() {
 
 function initLayoutMetrics() {
   const applyMetrics = () => {
-    const header = document.querySelector(".app-header");
-    const modeTabs = document.querySelector(".mode-tabs-bar");
+    const stickyWrapper = document.querySelector(".sticky-top-wrapper");
     const mobileNav = document.getElementById("mobile-bottom-nav");
-    const stickyTop = (header ? header.offsetHeight : 0) + (modeTabs ? modeTabs.offsetHeight : 0);
+    const stickyTop = stickyWrapper ? stickyWrapper.offsetHeight : 0;
     const mobileNavHeight = mobileNav ? mobileNav.offsetHeight : 56;
 
     document.documentElement.style.setProperty("--sticky-top-offset", `${stickyTop}px`);
